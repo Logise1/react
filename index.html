@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React | Reto de Reacción</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div id="auth-overlay" class="auth-overlay">
+        <div class="auth-card">
+            <h1 class="logo">⚡ React</h1>
+            <p>Ingresa tu usuario para competir</p>
+            <form id="auth-form">
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="username-input" placeholder="Nombre de usuario" required minlength="3"
+                        autocomplete="username">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password-input" placeholder="Contraseña" required minlength="6"
+                        autocomplete="current-password">
+                </div>
+                <div class="error-msg" id="auth-error"></div>
+                <button type="submit" class="primary-btn full-width" id="login-btn">Entrar / Registrarse</button>
+            </form>
+            <p class="auth-note">Si el usuario no existe, se creará automáticamente.</p>
+        </div>
+    </div>
+
+    <div class="app-wrapper hidden" id="main-app">
+        <!-- Main Game Section (Left) -->
+        <main class="game-section">
+            <header class="game-header">
+                <div class="logo-small">⚡ React</div>
+                <div class="user-profile">
+                    <span id="current-username">Usuario</span>
+                    <button id="logout-btn" class="icon-btn" title="Cerrar Sesión"><i
+                            class="fa-solid fa-right-from-bracket"></i></button>
+                </div>
+            </header>
+
+            <div id="game-area" class="state-idle">
+                <div class="content">
+                    <div class="icon-display">
+                        <i class="fa-solid fa-bolt bolt-icon"></i>
+                    </div>
+
+                    <!-- Text States -->
+                    <div id="text-idle" class="game-text">
+                        <h1>Haz click para empezar</h1>
+                        <p>Espera a que la pantalla se ponga verde.</p>
+                    </div>
+
+                    <div id="text-waiting" class="game-text hidden">
+                        <h1>... Espera ...</h1>
+                    </div>
+
+                    <div id="text-go" class="game-text hidden">
+                        <h1>¡CLICK YA!</h1>
+                    </div>
+
+                    <div id="text-result" class="game-text hidden">
+                        <h1 class="time-display"><span id="reaction-time">0</span> ms</h1>
+                        <p id="rank-feedback" class="rank-feedback"></p>
+                        <p class="sub-result">Click para intentar de nuevo</p>
+                    </div>
+
+                    <div id="text-early" class="game-text hidden">
+                        <h1>¡Muy pronto!</h1>
+                        <p>Click para reiniciar</p>
+                    </div>
+                </div>
+
+                <!-- Rank Up Animation Container -->
+                <div id="rank-animation" class="rank-animation hidden">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>¡Nueva Mejor Marca!</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Sidebar Leaderboard (Right) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-ranking-star"></i> Clasificación</h2>
+            </div>
+            <div class="leaderboard-list-container">
+                <ul id="score-list" class="score-list">
+                    <!-- Scores injected here -->
+                    <li class="loading-scores">Cargando...</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Firebase SDKs (Modular) -->
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
